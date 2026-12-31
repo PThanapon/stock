@@ -65,11 +65,9 @@ if st.session_state.get("file_id") != file_id:
 
 df = st.session_state.df
 
-mode = st.radio("สแกนบาร์โค้ด", ["ปิด", "กล้อง", "อัปโหลดรูป"], horizontal=True)
+mode = st.radio("สแกนบาร์โค้ด", ["ปิด", "อัปโหลดรูป"], horizontal=True)
 photo = None
-if mode == "กล้อง":
-    photo = st.camera_input("ถ่ายภาพบาร์โค้ด")
-elif mode == "อัปโหลดรูป":
+if mode == "อัปโหลดรูป":
     photo = st.file_uploader(
         "ถ่ายหรือเลือกรูปบาร์โค้ด", type=["jpg", "jpeg", "png"], key="barcode_photo"
     )
